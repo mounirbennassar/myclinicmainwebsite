@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useLang } from "@/app/i18n/context";
-import { onOpenCookieSettings, readConsent, saveConsent, subscribeConsent, type Choice } from "@/app/lib/consent";
+import { onOpenCookieSettings, readConsent, saveConsent, subscribeConsent, sweepDeclined, type Choice } from "@/app/lib/consent";
 import Trackers from "./Trackers";
 import { POLICY_HREF, banner, categories, centre } from "./copy";
 import "./consent.css";
@@ -43,6 +43,8 @@ export default function CookieConsent() {
   const t = (s: { en: string; ar: string }) => (ar ? s.ar : s.en);
   const path = usePathname() || "/";
   const choice = useSyncExternalStore(subscribeConsent, readConsent, () => null);
+
+  useEffect(sweepDeclined, []);
 
   // The banner waits for the page to finish loading, then slides in.
   const [armed, setArmed] = useState(false);

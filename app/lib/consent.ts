@@ -98,6 +98,17 @@ export function saveConsent(next: Choice) {
   if (revoked.length) location.reload();
 }
 
+/**
+ * Clears the declined categories again on every page load. Some tags (TikTok,
+ * X) rewrite their cookies while the old page unloads, which is just after a
+ * withdrawal deleted them, so one clean-up at save time is not enough.
+ */
+export function sweepDeclined() {
+  const c = readConsent();
+  if (!c) return;
+  (["analytics", "marketing"] as Category[]).filter((k) => !c[k]).forEach(forget);
+}
+
 export function subscribeConsent(cb: () => void) {
   const onStorage = (e: StorageEvent) => e.key === KEY && cb();
   window.addEventListener(CHANGE, cb);
