@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useLang } from "@/app/i18n/context";
+import { openCookieSettings } from "@/app/lib/consent";
 import { trackPhoneClick, trackWhatsAppClick } from "@/app/lib/tracking";
 import { BrandIcon, WhatsAppIcon } from "./icons";
 
@@ -122,8 +123,10 @@ export default function SiteFooter() {
         {/* Bottom bar */}
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-white/50">&copy; {isRtl ? "2026 عيادتي. جميع الحقوق محفوظة." : "2026 My Clinic. All rights reserved."}</p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             <Link href="/privacy-policy" className="text-xs text-white/50 hover:text-white transition-colors">{isRtl ? "الخصوصية" : "Privacy"}</Link>
+            <Link href="/cookie-policy" className="text-xs text-white/50 hover:text-white transition-colors">{isRtl ? "ملفات تعريف الارتباط" : "Cookie Policy"}</Link>
+            <button type="button" onClick={openCookieSettings} className="text-xs text-white/50 hover:text-white transition-colors">{isRtl ? "إعدادات ملفات تعريف الارتباط" : "Cookie settings"}</button>
             <Link href="/terms" className="text-xs text-white/50 hover:text-white transition-colors">{isRtl ? "الشروط والأحكام" : "Terms"}</Link>
           </div>
         </div>

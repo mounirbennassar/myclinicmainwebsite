@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BrandIcon, WhatsAppIcon } from "@/app/components/icons";
+import { openCookieSettings } from "@/app/lib/consent";
 import { trackPhoneClick, trackWhatsAppClick } from "@/app/lib/tracking";
 import { COPY, PHONE_DISPLAY, PHONE_TEL, pick, whatsappLink } from "../_lib/content";
 import { scrollToId } from "../_lib/motion";
@@ -114,10 +115,16 @@ export default function Footer({ isRtl }: { isRtl: boolean }) {
 
         <div className="pt-6 flex flex-col sm:flex-row justify-between gap-4 text-xs text-white/45">
           <span>&copy; {isRtl ? "2026 عيادتي. جميع الحقوق محفوظة." : "2026 My Clinic. All rights reserved."}</span>
-          <span className="flex gap-6">
+          <span className="flex flex-wrap gap-x-6 gap-y-2">
             <Link href="/privacy-policy" className="hover:text-white transition-colors">
               {isRtl ? "الخصوصية" : "Privacy"}
             </Link>
+            <Link href="/cookie-policy" className="hover:text-white transition-colors">
+              {isRtl ? "ملفات تعريف الارتباط" : "Cookie Policy"}
+            </Link>
+            <button type="button" onClick={openCookieSettings} className="hover:text-white transition-colors">
+              {isRtl ? "إعدادات ملفات تعريف الارتباط" : "Cookie settings"}
+            </button>
             <Link href="/terms" className="hover:text-white transition-colors">
               {isRtl ? "الشروط والأحكام" : "Terms"}
             </Link>

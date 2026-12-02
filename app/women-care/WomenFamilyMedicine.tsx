@@ -727,7 +727,7 @@ export default function WomenFamilyMedicine({ doctors }: { doctors: Doctor[] }) 
       <SiteFooter />
 
       {/* Floating buttons */}
-      <div className={`fixed bottom-6 ${isRtl ? "left-6" : "right-6"} z-50 flex flex-col gap-3.5`}>
+      <div className={`mc-fab fixed bottom-6 ${isRtl ? "left-6" : "right-6"} z-50 flex flex-col gap-3.5`}>
         <a href={WHATSAPP_LINK} onClick={trackWhatsAppClick} target="_blank" rel="noopener noreferrer" aria-label={isRtl ? "واتساب" : "WhatsApp"} className="w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-[0_18px_36px_-12px_rgba(37,211,102,0.7)] animate-[ff-pulse_2.6s_infinite] hover:scale-110 transition-transform">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a9.9 9.9 0 0 0-8.5 15l-1.3 4.7 4.8-1.3A9.9 9.9 0 1 0 12 2Zm3.6 13.6c-.2.6-1.1 1.1-1.6 1.2-.4.1-.9.2-3-.6-2.6-1-4.2-3.5-4.3-3.7-.1-.2-1-1.4-1-2.6s.7-1.8.9-2.1c.2-.3.4-.3.7-.3h.5c.2 0 .4 0 .6.4l.7 1.7c.1.1.1.3 0 .4l-.2.4-.4.5c-.1.1-.2.3-.1.5.1.2.5.9 1.1 1.6.8.9 1.5 1.2 2.2 1.5.2.1.4.1.5-.1l.7-.9c.1-.2.3-.2.5-.1l1.6.8.5.3c.1.1.1.5-.1 1.1Z" /></svg>
         </a>

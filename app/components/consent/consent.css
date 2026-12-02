@@ -1,0 +1,375 @@
+/* Cookie banner + preference centre. Scoped under .mc-cc-*; brand tokens from globals.css. */
+
+.mc-cc-banner,
+.mc-cc-overlay {
+  --cc-ink: var(--color-on-surface, #191c1e);
+  --cc-muted: var(--color-on-surface-variant, #424752);
+  --cc-brand: var(--color-primary, #004d99);
+  --cc-brand-soft: var(--color-primary-fixed, #d6e3ff);
+  --cc-line: rgba(0, 77, 153, 0.12);
+  --cc-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Banner: a small card on the reading-start side, away from the WhatsApp/call buttons ── */
+.mc-cc-banner {
+  position: fixed;
+  z-index: 60;
+  bottom: 20px;
+  inset-inline-start: 20px;
+  width: min(392px, calc(100vw - 40px));
+  padding: 14px 14px 12px;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid var(--cc-line);
+  box-shadow:
+    0 1px 2px rgba(0, 30, 70, 0.06),
+    0 22px 48px -20px rgba(0, 30, 70, 0.38);
+  color: var(--cc-ink);
+  animation: mc-cc-in 0.55s var(--cc-ease) both;
+}
+.mc-cc-banner.is-leaving {
+  animation: mc-cc-out 0.26s ease-in both;
+}
+@keyframes mc-cc-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mc-cc-out {
+  to { opacity: 0; transform: translateY(14px) scale(0.98); }
+}
+
+.mc-cc-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.mc-cc-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--cc-brand-soft);
+  color: var(--cc-brand);
+}
+.mc-cc-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.mc-cc-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--cc-muted);
+}
+.mc-cc-link {
+  color: var(--cc-brand);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.mc-cc-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.mc-cc-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding-inline-start: 48px;
+}
+.mc-cc-pair {
+  display: flex;
+  gap: 8px;
+}
+.mc-cc-ghost {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cc-brand);
+  padding: 8px 2px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.mc-cc-ghost:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mc-cc-btn {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 10px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+.mc-cc-btn:active {
+  transform: scale(0.97);
+}
+.mc-cc-btn.is-solid {
+  background: var(--cc-brand);
+  color: #fff;
+  border: 1px solid var(--cc-brand);
+}
+.mc-cc-btn.is-solid:hover {
+  background: #003b77;
+}
+.mc-cc-btn.is-outline {
+  background: #fff;
+  color: var(--cc-brand);
+  border: 1px solid rgba(0, 77, 153, 0.28);
+}
+.mc-cc-btn.is-outline:hover {
+  border-color: var(--cc-brand);
+  background: #f3f7fd;
+}
+.mc-cc-banner button:focus-visible,
+.mc-cc-banner a:focus-visible,
+.mc-cc-overlay button:focus-visible,
+.mc-cc-overlay a:focus-visible {
+  outline: 2px solid var(--cc-brand);
+  outline-offset: 2px;
+}
+
+/* ── Preference centre ── */
+.mc-cc-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(4, 16, 31, 0.46);
+  animation: mc-cc-fade 0.25s ease both;
+}
+@keyframes mc-cc-fade {
+  from { opacity: 0; }
+}
+.mc-cc-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(540px, 100%);
+  max-height: min(86svh, 760px);
+  border-radius: 24px;
+  background: #fff;
+  color: var(--cc-ink);
+  box-shadow: 0 40px 90px -30px rgba(0, 20, 50, 0.55);
+  animation: mc-cc-rise 0.4s var(--cc-ease) both;
+  overflow: hidden;
+}
+@keyframes mc-cc-rise {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+}
+
+.mc-cc-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 18px 14px 22px;
+  border-bottom: 1px solid var(--cc-line);
+}
+[dir="rtl"] .mc-cc-head {
+  padding: 18px 22px 14px 18px;
+}
+.mc-cc-head h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--cc-brand);
+}
+.mc-cc-close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 0;
+  background: #f1f4f8;
+  color: var(--cc-muted);
+  cursor: pointer;
+}
+.mc-cc-close:hover {
+  background: #e6ebf2;
+}
+.mc-cc-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.mc-cc-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 22px 18px;
+}
+.mc-cc-intro {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--cc-muted);
+}
+.mc-cc-cats {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.mc-cc-cats li {
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--cc-line);
+  background: #fafcfe;
+}
+.mc-cc-cat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.mc-cc-cat-top strong {
+  font-size: 14.5px;
+  font-weight: 800;
+}
+.mc-cc-cats p {
+  margin: 6px 0 4px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--cc-muted);
+}
+.mc-cc-cats small {
+  display: block;
+  font-size: 11.5px;
+  color: #6b7280;
+}
+.mc-cc-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #00603f;
+  background: #e3f6ee;
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.mc-cc-switch {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 28px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: #c7cdd6;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+.mc-cc-switch span {
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s var(--cc-ease);
+}
+.mc-cc-switch[aria-checked="true"] {
+  background: var(--cc-brand);
+}
+.mc-cc-switch[aria-checked="true"] span {
+  transform: translateX(18px);
+}
+[dir="rtl"] .mc-cc-switch[aria-checked="true"] span {
+  transform: translateX(-18px);
+}
+
+.mc-cc-foot {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 14px 18px;
+  border-top: 1px solid var(--cc-line);
+  background: #fff;
+}
+
+/* ── Phones: full-width card and a bottom sheet ── */
+@media (max-width: 640px) {
+  .mc-cc-banner {
+    bottom: 12px;
+    inset-inline: 12px;
+    width: auto;
+    padding: 14px 14px 12px;
+  }
+  .mc-cc-actions {
+    padding-inline-start: 0;
+  }
+  .mc-cc-pair {
+    flex: 1;
+    justify-content: flex-end;
+  }
+  .mc-cc-overlay {
+    place-items: end stretch;
+    padding: 0;
+  }
+  .mc-cc-panel {
+    width: 100%;
+    max-height: 90svh;
+    border-radius: 24px 24px 0 0;
+    animation-name: mc-cc-sheet;
+  }
+  @keyframes mc-cc-sheet {
+    from { transform: translateY(100%); }
+  }
+  .mc-cc-body {
+    padding: 14px 16px 16px;
+  }
+  .mc-cc-foot {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  }
+  .mc-cc-foot .is-solid {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding-block: 13px;
+  }
+  .mc-cc-foot .mc-cc-btn {
+    padding-inline: 10px;
+  }
+}
+
+/* Floating call/WhatsApp buttons step above the phone banner while it shows. */
+.mc-fab {
+  transition: translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (max-width: 640px) {
+  html[data-cc-banner] .mc-fab {
+    translate: 0 calc(-1 * var(--mc-cc-h, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-cc-banner,
+  .mc-cc-banner.is-leaving,
+  .mc-cc-overlay,
+  .mc-cc-panel {
+    animation-duration: 0.01ms;
+  }
+  .mc-cc-switch span {
+    transition: none;
+  }
+}

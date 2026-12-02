@@ -1,4 +1,11 @@
-/* Conversion tracking helpers for all ad platforms */
+/* Conversion tracking helpers for all ad platforms.
+ *
+ * Each call is a no-op for a platform whose tag is not on the page, and the
+ * tags are only on the page when the visitor allowed them (app/lib/consent.ts).
+ * gtag also serves analytics-only visitors, so the Google Ads conversion
+ * additionally checks advertising consent. */
+
+import { granted } from "./consent";
 
 declare global {
   interface Window {
@@ -19,7 +26,7 @@ export function trackFormSubmit() {
     currency: "SAR",
   });
   // Google Ads
-  window.gtag?.("event", "conversion", {
+  if (granted("marketing")) window.gtag?.("event", "conversion", {
     send_to: "AW-18200624514/NnjtCIjg0LYcEIL73eZD",
     value: 1.0,
     currency: "SAR",
@@ -45,7 +52,7 @@ export function trackPhoneClick() {
     currency: "SAR",
   });
   // Google Ads
-  window.gtag?.("event", "conversion", {
+  if (granted("marketing")) window.gtag?.("event", "conversion", {
     send_to: "AW-18200624514/tlVSCOz2xbccEIL73eZD",
     value: 1.0,
     currency: "SAR",
@@ -71,7 +78,7 @@ export function trackWhatsAppClick() {
     currency: "SAR",
   });
   // Google Ads
-  window.gtag?.("event", "conversion", {
+  if (granted("marketing")) window.gtag?.("event", "conversion", {
     send_to: "AW-18200624514/ukGMCO_2xbccEIL73eZD",
     value: 1.0,
     currency: "SAR",

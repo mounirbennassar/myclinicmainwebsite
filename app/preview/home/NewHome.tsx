@@ -79,7 +79,7 @@ export default function NewHome({ initialDoctors }: { initialDoctors?: HomeDocto
       </div>
 
       {/* Floating actions — appear once the hero is behind you */}
-      <div data-hv2-fabs="" data-show="false" className="hv2-fabs fixed bottom-5 end-5 z-40 flex flex-col items-center gap-3">
+      <div data-hv2-fabs="" data-show="false" className="hv2-fabs mc-fab fixed bottom-5 end-5 z-40 flex flex-col items-center gap-3">
         <a href={`tel:${PHONE_TEL}`} onClick={trackPhoneClick} aria-label={isRtl ? "اتصل بنا" : "Call us"} className="w-[52px] h-[52px] rounded-full bg-ink text-white grid place-items-center shadow-xl shadow-ink/25 hover:bg-primary transition-colors duration-500">
           <PhoneIcon className="w-5 h-5" />
         </a>

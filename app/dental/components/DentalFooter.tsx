@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useLang } from "@/app/i18n/context";
+import { openCookieSettings } from "@/app/lib/consent";
 import { trackPhoneClick } from "@/app/lib/tracking";
 import { BrandIcon } from "@/app/components/icons";
 
@@ -20,6 +21,12 @@ export default function DentalFooter() {
             <a className="text-slate-500 hover:text-[#003867] transition-colors text-sm font-medium" href="/privacy-policy">
               {isRtl ? "الخصوصية" : "Privacy"}
             </a>
+            <a className="text-slate-500 hover:text-[#003867] transition-colors text-sm font-medium" href="/cookie-policy">
+              {isRtl ? "ملفات تعريف الارتباط" : "Cookie Policy"}
+            </a>
+            <button type="button" onClick={openCookieSettings} className="text-slate-500 hover:text-[#003867] transition-colors text-sm font-medium">
+              {isRtl ? "إعدادات ملفات تعريف الارتباط" : "Cookie settings"}
+            </button>
             <a className="text-slate-500 hover:text-[#003867] transition-colors text-sm font-medium" href="/terms">
               {isRtl ? "الشروط والأحكام" : "Terms"}
             </a>
