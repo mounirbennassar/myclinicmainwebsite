@@ -1,10 +1,10 @@
 const translations = {
   en: {
     // Top Stats Bar
-    specialtiesCount: "27+",
-    specialtiesLabel: "Specialties",
-    doctorsCount: "100+",
-    doctorsLabel: "Doctors",
+    specialtiesCount: "50+",
+    specialtiesLabel: "Subspecialties",
+    doctorsCount: "300+",
+    doctorsLabel: "Consultants & Specialists",
     patientsCount: "5,000+",
     patientsLabel: "Monthly Patients",
     yearsCount: "10+",
@@ -27,7 +27,7 @@ const translations = {
     slide3Highlight: "Redefined.",
     slide3Subtitle: "Our Concierge Care Coordinators ensure every aspect of your journey is managed — from appointment scheduling to follow-ups and referrals — so you can focus on what matters most: your health.",
     multispecialtyCare: "Multispecialty Care",
-    specialties27: "27+ Specialties",
+    subspecialtiesBadge: "50+ Subspecialties",
     freeValetParking: "Free Valet Parking",
     whatsappUs: "WhatsApp Us",
     averageRating: "4.9/5 Average Rating",
@@ -176,10 +176,10 @@ const translations = {
   },
   ar: {
     // Top Stats Bar
-    specialtiesCount: "+27",
-    specialtiesLabel: "تخصص طبي",
-    doctorsCount: "+100",
-    doctorsLabel: "طبيب متخصص",
+    specialtiesCount: "+50",
+    specialtiesLabel: "تخصص دقيق",
+    doctorsCount: "+300",
+    doctorsLabel: "استشاري وأخصائي",
     patientsCount: "+5,000",
     patientsLabel: "مريض شهرياً",
     yearsCount: "+10",
@@ -202,7 +202,7 @@ const translations = {
     slide3Highlight: "بمفهوم جديد.",
     slide3Subtitle: "يحرص منسّق رعاية الكونسيرج لدينا على إدارة جميع تفاصيل رحلتك الصحية – من حجز المواعيد إلى المتابعة والتحويلات – لتتفرّغ أنت لما هو الأهم: صحتك.",
     multispecialtyCare: "رعاية متعددة التخصصات",
-    specialties27: "+27 تخصص طبي",
+    subspecialtiesBadge: "+50 تخصص دقيق",
     freeValetParking: "خدمة صف السيارات مجاناً",
     whatsappUs: "تواصل عبر واتساب",
     averageRating: "4.9/5 تقييم المرضى",

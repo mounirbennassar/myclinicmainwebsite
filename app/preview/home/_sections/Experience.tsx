@@ -54,7 +54,7 @@ export default function Experience({ isRtl }: { isRtl: boolean }) {
           <div data-rv="" className="rv bg-ink text-white rounded-2xl p-6 w-[270px] shadow-2xl shadow-ink/25" style={{ "--d": "350ms" } as CSSProperties}>
             <p className="eyebrow text-[10px] text-white/60">{t.multispecialtyCare}</p>
             <p className="display text-5xl mt-3">
-              27<span className="text-xl text-white/60">+</span>
+              50<span className="text-xl text-white/60">+</span>
             </p>
             <p className="text-sm text-white/70 mt-2">{t.specialtiesLabel}</p>
             <div className="mt-4 h-1 rounded-full bg-white/15 overflow-hidden">

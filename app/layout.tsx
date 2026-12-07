@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Manrope, Poppins, Tajawal } from "next/font/google";
 import "./globals.css";
 import { LangProvider } from "./i18n/context";
+import { BRAND_SHORT } from "./lib/brand-message";
 import CookieConsent from "./components/consent/CookieConsent";
 
 const manrope = Manrope({
@@ -28,12 +29,10 @@ export const metadata: Metadata = {
   // myclinicsa.com.sa no longer even resolves.
   metadataBase: new URL("https://myclinic.com.sa"),
   title: "My Clinic | عيادتي — عيادات متخصصة في جدة والرياض",
-  description:
-    "عيادتي — تجربة رعاية صحية متكاملة وفاخرة. أكثر من 22 تخصصا طبيا و100 طبيب في جدة والرياض. احجز موعدك الآن 920022811. My Clinic — Premium healthcare with 22+ specialties & 100+ doctors across Jeddah & Riyadh. Book now.",
+  description: `عيادتي، ${BRAND_SHORT.ar} احجز موعدك الآن 920022811. My Clinic: ${BRAND_SHORT.en} Book now.`,
   openGraph: {
     title: "My Clinic | عيادتي — عيادات متخصصة في جدة والرياض",
-    description:
-      "تجربة صحية متكاملة وفاخرة — أكثر من 22 تخصصا طبيا و100 طبيب في جدة والرياض. احجز موعدك الآن 920022811.",
+    description: `عيادتي، ${BRAND_SHORT.ar} احجز موعدك الآن 920022811.`,
     siteName: "My Clinic | عيادتي",
     images: [
       {
@@ -49,8 +48,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "My Clinic | عيادتي — عيادات متخصصة في جدة والرياض",
-    description:
-      "تجربة صحية متكاملة وفاخرة — أكثر من 22 تخصصا طبيا و100 طبيب في جدة والرياض. احجز موعدك الآن 920022811.",
+    description: `عيادتي، ${BRAND_SHORT.ar} احجز موعدك الآن 920022811.`,
     images: ["/myclinic-frame-logo.webp"],
   },
 };

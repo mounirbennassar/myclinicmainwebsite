@@ -396,9 +396,9 @@ export default function HealthHomecarePage() {
           <Reveal className="bg-white rounded-[2rem] shadow-[0_40px_90px_-45px_rgba(0,77,153,0.5)] ring-1 ring-outline-variant/30 p-6 sm:p-10 md:p-12">
             <div className="grid grid-cols-3 gap-x-3 sm:gap-x-8 gap-y-7 sm:gap-y-9 items-start">
               {/* Row 1 — stat · teleconsultation (center) · stat */}
-              {statTile("27+", isRtl ? "تخصصاً طبياً" : "Specialties")}
+              {statTile("50+", isRtl ? "تخصص دقيق" : "Subspecialties")}
               {serviceTile(bySvc("Teleconsultation"), true, true)}
-              {statTile("100+", isRtl ? "طبيب واستشاري" : "Doctors")}
+              {statTile("300+", isRtl ? "استشاري وأخصائي" : "Consultants & specialists")}
               {/* Row 2 — medication · lab (center) · nurse */}
               {serviceTile(bySvc("Medication delivery"))}
               {serviceTile(bySvc("Lab Extraction"), false, true)}

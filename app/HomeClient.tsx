@@ -10,6 +10,7 @@ import { WhatsAppIcon } from "./components/icons";
 import SiteFooter from "./components/SiteFooter";
 import DoctorsCarousel from "./components/DoctorsCarousel";
 import BranchHoursTable from "./components/BranchHoursTable";
+import BrandIntro from "./components/BrandIntro";
 import { formatSpan, hoursRows, type BranchId } from "./lib/branch-hours";
 import type { DoctorCard } from "./lib/doctors";
 
@@ -266,7 +267,7 @@ export default function HomeClient({ initialDoctors }: { initialDoctors?: Doctor
                   </div>
                   <div>
                     <p className="text-[9px] md:text-[10px] font-bold text-primary uppercase tracking-widest">{t.multispecialtyCare}</p>
-                    <p className="text-lg md:text-xl font-headline font-extrabold text-on-surface">{t.specialties27}</p>
+                    <p className="text-lg md:text-xl font-headline font-extrabold text-on-surface">{t.subspecialtiesBadge}</p>
                   </div>
                 </div>
                 <div className="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
@@ -311,6 +312,9 @@ export default function HomeClient({ initialDoctors }: { initialDoctors?: Doctor
           </motion.div>
         </div>
       </section>
+
+      {/* About My Clinic: the official introduction (app/lib/brand-message.ts) */}
+      <BrandIntro isRtl={isRtl} />
 
       {/* Specialties & Services Section */}
       <section className="py-16 md:py-24 bg-surface-container-low px-4 md:px-0 hidden">

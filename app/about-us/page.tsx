@@ -7,6 +7,8 @@ import { useLang } from "@/app/i18n/context";
 import { trackPhoneClick } from "@/app/lib/tracking";
 import SiteNav from "@/app/components/SiteNav";
 import SiteFooter from "@/app/components/SiteFooter";
+import { BrandPillars, BrandTagline, statValue } from "@/app/components/BrandIntro";
+import { BRAND_MESSAGE, BRAND_STATS } from "@/app/lib/brand-message";
 
 const PHONE_TEL = "920022811";
 const PHONE_DISPLAY = "920 022 811";
@@ -36,10 +38,10 @@ function Reveal({
   );
 }
 
+// The first two figures come from the official message (app/lib/brand-message.ts).
 const STATS = [
+  ...BRAND_STATS.map((s) => ({ value: s.value, en: s.label.en, ar: s.label.ar })),
   { value: "2017", en: "Founded", ar: "سنة التأسيس" },
-  { value: "+24", en: "Specialties", ar: "تخصصاً" },
-  { value: "+300", en: "Professionals", ar: "متخصص" },
   { value: "CBAHI", en: "Accredited", ar: "معتمدون" },
 ];
 
@@ -72,7 +74,7 @@ const VALUES = [
       "نحن نتصرف بتعاطف واحترام",
       "بالنسبة لنا، الجميع مهم",
       "نحن نحب عملاءنا",
-      "الجودة أولاً لعملائنا",
+      "الجودة أولا لعملائنا",
     ] },
   },
   {
@@ -120,7 +122,7 @@ const VALUES = [
       "We aim to deliver outstanding results",
     ] },
     ar: { title: "التعاون", points: [
-      "نحن نعمل معاً",
+      "نحن نعمل معا",
       "نحن نتعامل مع زملائنا بمنتهى الاحترام",
       "نحن منفتحون وشفافون",
       "نحن نحتضن وجهات نظر متنوعة",
@@ -155,12 +157,10 @@ export default function AboutPage() {
           <div className="relative max-w-4xl mx-auto px-4 md:px-8 pt-14 md:pt-20 pb-12 md:pb-16 text-center">
             {eyebrow("About Us", "عن عيادتي")}
             <h1 className={`mt-6 font-headline font-extrabold text-primary text-4xl md:text-6xl ${isRtl ? "leading-[1.25]" : "tracking-tight leading-[1.05]"} [text-wrap:balance] text-glow`}>
-              {isRtl ? "تعرّف على عيادتي" : "Get to know My Clinic"}
+              {isRtl ? BRAND_MESSAGE.headline.ar : BRAND_MESSAGE.headline.en}
             </h1>
-            <p className="mt-5 text-on-surface-variant text-base md:text-lg max-w-2xl mx-auto leading-relaxed [text-wrap:pretty]">
-              {isRtl
-                ? "مجموعة رعاية صحية متعددة التخصصات، نعتني بالناس في جدة والرياض منذ عام 2017 — بأكثر من 24 تخصصاً وفريق يضم أكثر من 300 متخصص."
-                : "A leading multispecialty healthcare group caring for people across Jeddah & Riyadh since 2017 — with 24+ specialties and a team of 300+ professionals."}
+            <p className="mt-5 text-on-surface-variant text-base md:text-xl max-w-2xl mx-auto leading-relaxed [text-wrap:pretty]">
+              {isRtl ? BRAND_MESSAGE.reach.ar : BRAND_MESSAGE.reach.en}
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
               <a
@@ -188,7 +188,7 @@ export default function AboutPage() {
           <Reveal className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5 bg-white rounded-[2rem] shadow-[0_30px_70px_-40px_rgba(0,77,153,0.4)] ring-1 ring-outline-variant/30 p-6 md:p-9">
             {STATS.map((s) => (
               <div key={s.en} className="text-center px-2">
-                <div className="font-headline text-3xl md:text-5xl font-extrabold text-primary" dir="ltr">{s.value}</div>
+                <div className="font-headline text-3xl md:text-5xl font-extrabold text-primary" dir="ltr">{statValue(s.value, isRtl)}</div>
                 <div className="mt-1.5 text-[12px] md:text-sm font-bold text-on-surface-variant">{isRtl ? s.ar : s.en}</div>
               </div>
             ))}
@@ -198,29 +198,26 @@ export default function AboutPage() {
         {/* ── About story + Our centers ── */}
         <section className="max-w-7xl mx-auto px-4 md:px-8 py-14 md:py-24">
           <div className="grid lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-16 items-start">
-            {/* Story */}
+            {/* Our message: the official introduction, paragraphs 2–3 + closing line
+                (paragraph 1 is the hero above). */}
             <Reveal>
-              {eyebrow("About Us", "عن عيادتي")}
-              <h2 className={`mt-5 font-headline text-3xl md:text-4xl font-extrabold text-primary ${isRtl ? "leading-[1.3]" : "tracking-tight leading-[1.1]"} [text-wrap:balance]`}>
-                {isRtl ? "رعاية صحية استثنائية، نُقدّمها باهتمام" : "Exceptional healthcare, delivered with care"}
-              </h2>
-              <div className="mt-6 space-y-5 text-on-surface-variant text-[15px] md:text-base leading-[1.9] [text-wrap:pretty]">
-                <p>
-                  {isRtl
-                    ? "عيادتي تمثل اسماً بارزاً في القطاع الصحي كعيادات خارجية على مستوى المملكة العربية السعودية، تأسست في عام 2017 تحت إشراف مجموعة ناظر، وهي كيان رائد في مجال الرعاية الصحية."
-                    : "My Clinic, a prominent name in the realm of multispecialty outpatient care in Saudi Arabia, was established in 2017 under the stewardship of Nazer Group, a leading healthcare industry entity."}
-                </p>
-                <p>
-                  {isRtl
-                    ? "منذ نشأتنا، كانت مهمتنا الشاملة هي تحسين حياة الناس من خلال الصحة والرفاهية والسعادة."
-                    : "Since our inception, our overarching mission has been to enhance people's lives by promoting longevity, well-being, and happiness."}
-                </p>
-                <p>
-                  {isRtl
-                    ? "في عيادتي، نقدم خدمات رعاية صحية استثنائية تشمل أكثر من 24 تخصصاً، يقدمها فريق يضم أكثر من 300 متخصص في الرعاية الصحية مؤهلين تأهيلاً عالياً."
-                    : "At My Clinic, we offer outstanding healthcare services in more than 24 specialties, delivered by a team of over 300 highly qualified healthcare professionals."}
-                </p>
+              {eyebrow("Our Approach", "نهجنا")}
+              <p className={`mt-5 font-headline text-xl md:text-[26px] font-extrabold text-on-surface ${isRtl ? "leading-[1.75]" : "tracking-tight leading-[1.4]"} [text-wrap:pretty]`}>
+                {isRtl ? BRAND_MESSAGE.approach.ar : BRAND_MESSAGE.approach.en}
+              </p>
+              <div className="mt-8">
+                <BrandPillars isRtl={isRtl} />
               </div>
+              <p className="mt-8 text-on-surface-variant text-base md:text-lg leading-[1.9] [text-wrap:pretty]">
+                {isRtl ? BRAND_MESSAGE.journey.ar : BRAND_MESSAGE.journey.en}
+              </p>
+              <BrandTagline isRtl={isRtl} className="mt-6" />
+              <p className="mt-8 flex items-start gap-2.5 rounded-2xl bg-surface-container-low ring-1 ring-outline-variant/20 p-4 text-[13.5px] text-on-surface-variant leading-relaxed">
+                <span className="material-symbols-outlined text-[19px] text-secondary mt-0.5 shrink-0" style={{ fontVariationSettings: "'FILL' 1" }} aria-hidden>history</span>
+                {isRtl
+                  ? "تأسست عيادتي عام 2017 تحت إشراف مجموعة ناظر، الكيان الرائد في مجال الرعاية الصحية."
+                  : "Established in 2017 under the stewardship of Nazer Group, a leading healthcare entity."}
+              </p>
             </Reveal>
 
             {/* Our centers */}
@@ -268,7 +265,7 @@ export default function AboutPage() {
               </h2>
               <p className="mt-6 text-on-surface-variant text-base md:text-lg leading-[1.9] [text-wrap:pretty]">
                 {isRtl
-                  ? "في عيادتي، نحن ملتزمون بتعزيز رفاهيتك من خلال مجموعة واسعة من خدمات الرعاية الصحية. تمتد خبرتنا من الرعاية الوقائية إلى العلاجات المتخصصة، وكلها مصممة لتلبية احتياجاتك الصحية الفريدة. يلتزم فريقنا من المهنيين الطبيين المهرة بتقديم تشخيصات دقيقة وعلاجات فعالة ورعاية استثنائية. بدءاً من الفحوصات الروتينية وحتى التدخلات المتقدمة، نحن هنا لإرشادك في رحلتك نحو الصحة المثالية."
+                  ? "في عيادتي، نحن ملتزمون بتعزيز رفاهيتك من خلال مجموعة واسعة من خدمات الرعاية الصحية. تمتد خبرتنا من الرعاية الوقائية إلى العلاجات المتخصصة، وكلها مصممة لتلبية احتياجاتك الصحية الفريدة. يلتزم فريقنا من المهنيين الطبيين المهرة بتقديم تشخيصات دقيقة وعلاجات فعالة ورعاية استثنائية. بدءا من الفحوصات الروتينية وحتى التدخلات المتقدمة، نحن هنا لإرشادك في رحلتك نحو الصحة المثالية."
                   : "At My Clinic, we are dedicated to enhancing your well-being through a wide spectrum of healthcare services. Our expertise spans from preventive care to specialized treatments, all designed to address your unique health needs. Our team of skilled medical professionals is committed to providing accurate diagnoses, effective treatments, and compassionate care. From routine check-ups to advanced interventions, we are here to guide you on your journey to optimal health."}
               </p>
             </Reveal>
@@ -317,7 +314,7 @@ export default function AboutPage() {
                 <p className="mt-6 text-[12px] font-extrabold text-secondary uppercase tracking-widest">{isRtl ? "مهمتنا" : "Our Mission"}</p>
                 <p className="mt-2 font-headline text-2xl md:text-[28px] font-extrabold text-on-surface leading-snug [text-wrap:balance]">
                   {isRtl
-                    ? "أن نكون شركة الرعاية الصحية الأكثر تركيزاً على العملاء في العالم."
+                    ? "أن نكون شركة الرعاية الصحية الأكثر تركيزا على العملاء في العالم."
                     : "To be the world's most customer-centric healthcare company."}
                 </p>
               </div>
@@ -331,11 +328,11 @@ export default function AboutPage() {
             <Reveal className="text-center max-w-3xl mx-auto">
               {eyebrow("Our Core Values", "قيمنا الأساسية")}
               <h2 className={`mt-5 font-headline text-3xl md:text-4xl font-extrabold text-primary ${isRtl ? "leading-[1.3]" : "tracking-tight leading-[1.1]"} [text-wrap:balance]`}>
-                {isRtl ? "المبادئ التي توجّه كل ما نقوم به" : "The principles that guide everything we do"}
+                {isRtl ? "المبادئ التي توجه كل ما نقوم به" : "The principles that guide everything we do"}
               </h2>
               <p className="mt-5 text-on-surface-variant leading-[1.9] [text-wrap:pretty]">
                 {isRtl
-                  ? "تعمل قيمنا الأساسية — التعاون والرعاية والطموح والمسؤولية — كمبادئ توجيهية بينما نعمل بجد للمساهمة في عالم أفضل. روحنا التعاونية توحّد ألمع العقول، ورعايتنا العميقة تعزّز التفاؤل، وطموحنا يغذّي حلول الرعاية الصحية المبتكرة، وإحساسنا بالمسؤولية يدفعنا لتقديم خدمات استثنائية ومخصصة لكل حالة."
+                  ? "تعمل قيمنا الأساسية — التعاون والرعاية والطموح والمسؤولية — كمبادئ توجيهية بينما نعمل بجد للمساهمة في عالم أفضل. روحنا التعاونية توحد ألمع العقول، ورعايتنا العميقة تعزز التفاؤل، وطموحنا يغذي حلول الرعاية الصحية المبتكرة، وإحساسنا بالمسؤولية يدفعنا لتقديم خدمات استثنائية ومخصصة لكل حالة."
                   : "Our core values—Collaboration, Care, Ambition, and Responsibility—serve as guiding principles as we work to contribute to a better world. Our collaborative ethos unites the brightest minds, our profound care fosters optimism, our ambition fuels innovative healthcare solutions, and our sense of responsibility anchors us in delivering exceptional and highly personalized care."}
               </p>
             </Reveal>
@@ -386,7 +383,7 @@ export default function AboutPage() {
                 </h2>
                 <p className="mt-5 text-white/85 text-base md:text-lg leading-[1.9] [text-wrap:pretty]">
                   {isRtl
-                    ? "ادخل إلى عالم من الرعاية الشاملة من خلال مجموعتنا المتنوعة من خدمات الرعاية الصحية المتخصصة. في عيادتي، ندرك أن احتياجات كل فرد فريدة من نوعها، ولهذا صُمّمت خدماتنا بدقة لتوفّر لك الاهتمام والعلاج الشخصي. فريق المتخصصين لدينا ملتزم بتقديم رعاية استثنائية، ورفاهيتك هي أولويتنا — لنضمن حصولك على أعلى مستويات الجودة التي تستحقها."
+                    ? "ادخل إلى عالم من الرعاية الشاملة من خلال مجموعتنا المتنوعة من خدمات الرعاية الصحية المتخصصة. في عيادتي، ندرك أن احتياجات كل فرد فريدة من نوعها، ولهذا صممت خدماتنا بدقة لتوفر لك الاهتمام والعلاج الشخصي. فريق المتخصصين لدينا ملتزم بتقديم رعاية استثنائية، ورفاهيتك هي أولويتنا — لنضمن حصولك على أعلى مستويات الجودة التي تستحقها."
                     : "Step into a world of comprehensive and compassionate care with our diverse range of specialized healthcare services. At My Clinic, we understand that each individual's needs are unique, which is why our services are meticulously tailored to provide you with personalized attention and treatment. Our dedicated team is committed to delivering exceptional care — your well-being is our priority, and we're here to ensure you receive the highest quality of care you deserve."}
                 </p>
                 <div className="mt-9 flex flex-col sm:flex-row gap-3.5">

@@ -63,7 +63,7 @@ export default function NewHome({ initialDoctors }: { initialDoctors?: HomeDocto
         <div id="hv2-content" className="overflow-x-clip">
           <main id="main">
             <Hero isRtl={isRtl} doctors={initialDoctors} />
-            <Stats isRtl={isRtl} doctorCount={initialDoctors?.length ?? 0} />
+            <Stats isRtl={isRtl} />
             <Ticker isRtl={isRtl} />
             <Specialties isRtl={isRtl} />
             <Services isRtl={isRtl} />

@@ -6,15 +6,19 @@ import { specKeys } from "@/app/lib/specialties";
 import { COPY, pick } from "../_lib/content";
 import { CountUp } from "./ui";
 import { BrandMark } from "./BrandMark";
+import { BRAND_STATS } from "@/app/lib/brand-message";
 
-/** Facts strip under the hero. The doctor figure is the live roster size. */
-export function Stats({ isRtl, doctorCount }: { isRtl: boolean; doctorCount: number }) {
-  // Round the roster down to a clean "N+" (312 → 300+) so the figure stays
-  // true as doctors join or leave; fall back to the site-wide "100+" claim.
-  const doctors = doctorCount >= 20 ? Math.floor(doctorCount / 10) * 10 : 100;
+/** "+300" → 300, for the count-up. */
+const figure = (i: number) => Number(BRAND_STATS[i].value.replace(/\D/g, ""));
+
+/**
+ * Facts strip under the hero. The first two figures are the official message's
+ * (app/lib/brand-message.ts), so every page states the same numbers.
+ */
+export function Stats({ isRtl }: { isRtl: boolean }) {
   const items = [
-    { value: specKeys.length, suffix: "+", label: COPY.statSpecialties },
-    { value: doctors, suffix: "+", label: COPY.statDoctors },
+    { value: figure(0), suffix: "+", label: COPY.statDoctors },
+    { value: figure(1), suffix: "+", label: COPY.statSpecialties },
     { value: 6, suffix: "", label: COPY.statBranches },
     { value: 5000, suffix: "+", label: COPY.statPatients },
   ];

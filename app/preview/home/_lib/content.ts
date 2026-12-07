@@ -75,8 +75,8 @@ export const COPY = {
   finderPopular: { en: "Most requested", ar: "الأكثر طلبا" },
   finderAllSpecs: { en: "All specialties", ar: "جميع التخصصات" },
 
-  statSpecialties: { en: "Medical specialties", ar: "تخصص طبي" },
-  statDoctors: { en: "Doctors & consultants", ar: "طبيب واستشاري" },
+  statSpecialties: { en: "Subspecialties", ar: "تخصص دقيق" },
+  statDoctors: { en: "Consultants & specialists", ar: "استشاري وأخصائي" },
   statBranches: { en: "Branches in 2 cities", ar: "فروع في مدينتين" },
   statPatients: { en: "Patients every month", ar: "مريض شهريا" },
 

@@ -6,6 +6,7 @@ import { useLang } from "@/app/i18n/context";
 import { openCookieSettings } from "@/app/lib/consent";
 import { trackPhoneClick, trackWhatsAppClick } from "@/app/lib/tracking";
 import { BrandIcon, WhatsAppIcon } from "./icons";
+import { BRAND_MESSAGE, BRAND_SHORT } from "@/app/lib/brand-message";
 
 const PHONE_TEL = "920022811";
 const PHONE_DISPLAY = "920 022 811";
@@ -49,9 +50,8 @@ export default function SiteFooter() {
           <div className="space-y-5">
             <Image src="/logo-dark.svg" alt="My Clinic" width={150} height={40} className="h-9 w-auto brightness-0 invert" />
             <p className="text-sm leading-relaxed text-white/60 max-w-xs">
-              {isRtl
-                ? "رعاية صحية متعددة التخصصات في جدة والرياض — أكثر من 27 تخصصا و100 طبيب، بتجربة واحدة متكاملة."
-                : "Premium multispecialty healthcare across Jeddah & Riyadh — 27+ specialties, 100+ doctors, one connected experience."}
+              {isRtl ? BRAND_SHORT.ar : BRAND_SHORT.en}
+              <span className="block mt-2 font-bold text-white/85">{isRtl ? BRAND_MESSAGE.tagline.ar : BRAND_MESSAGE.tagline.en}</span>
             </p>
             <div className="flex gap-2.5">
               {SOCIALS.map((s) => (
