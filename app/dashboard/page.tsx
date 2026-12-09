@@ -34,26 +34,41 @@ type Agent = {
 type LeadStats = { total: number; today: number; pending: number; booked: number };
 const EMPTY_STATS: LeadStats = { total: 0, today: 0, pending: 0, booked: 0 };
 
-// Keep legacy values ("new", "contacted", "confirmed", "cancelled", "completed") working for
-// historical records; the active dropdown lists only the labels below.
+// The status list the call-centre agents pick from (client request, Dec 2026).
 //
-// Pipeline entry: every lead arrives as "pending" (nobody has looked at it yet).
-// "new" — relabeled "Inquiry" — is the first stage an agent moves it to; the key
-// stays "new" because renaming it would have required rewriting every historical
-// row. backend/sql/006_lead_status_pending.sql owns the default + backfill.
+// Pipeline entry: every lead arrives as "pending" (nobody has looked at it yet)
+// and stays there until an agent picks one of the statuses after it. Both lead
+// writers insert 'pending' explicitly; backend/sql/006_lead_status_pending.sql
+// owns the column default.
+//
+// Retired statuses are NOT rewritten in the database: leads that already carry
+// one keep it, still render with their label (STATUS_LABELS) and stay
+// filterable (RETIRED_STATUS_OPTIONS). They are just no longer offered as a
+// choice. A row whose current status is retired shows it as its selected option.
 const STATUS_OPTIONS: { value: string; label: string }[] = [
   { value: "pending", label: "Pending" },
-  { value: "new", label: "Inquiry" },
-  { value: "out_of_jeddah", label: "Out of Jeddah" },
-  { value: "out_of_riyadh", label: "Out of Riyadh" },
-  { value: "wrong_no", label: "Wrong No" },
+  { value: "complaint", label: "Complaint" },
+  { value: "out_of_area", label: "Out of Area" },
+  { value: "unreachable", label: "Unreachable" },
   { value: "duplicate", label: "Duplicate" },
-  { value: "no_answer", label: "No Answer" },
-  { value: "not_interested", label: "Not Interested" },
+  { value: "unavailable_service", label: "Unavailable Service" },
+  { value: "other_requests", label: "Other Requests" },
+  { value: "overpriced", label: "Overpriced" },
   { value: "by_mistake", label: "By Mistake" },
   { value: "not_eligible", label: "Not Eligible" },
   { value: "dental", label: "Dental" },
   { value: "booked", label: "Booked" },
+];
+
+// Statuses agents used until Dec 2026. Offered in the status FILTER only, so
+// the leads that still carry them can be found.
+const RETIRED_STATUS_OPTIONS: { value: string; label: string }[] = [
+  { value: "new", label: "Inquiry" },
+  { value: "no_answer", label: "No Answer" },
+  { value: "wrong_no", label: "Wrong No" },
+  { value: "out_of_jeddah", label: "Out of Jeddah" },
+  { value: "out_of_riyadh", label: "Out of Riyadh" },
+  { value: "not_interested", label: "Not Interested" },
 ];
 
 // Placeholder on the service dropdown — it lists dental pages, My360 programs,
@@ -66,18 +81,24 @@ const SERVICE_FILTER_LABEL: Partial<Record<Vertical, string>> = {
 
 const STATUS_LABELS: Record<string, string> = {
   pending: "Pending",
-  new: "Inquiry",
-  out_of_jeddah: "Out of Jeddah",
-  out_of_riyadh: "Out of Riyadh",
-  wrong_no: "Wrong No",
+  complaint: "Complaint",
+  out_of_area: "Out of Area",
+  unreachable: "Unreachable",
   duplicate: "Duplicate",
-  no_answer: "No Answer",
-  not_interested: "Not Interested",
+  unavailable_service: "Unavailable Service",
+  other_requests: "Other Requests",
+  overpriced: "Overpriced",
   by_mistake: "By Mistake",
   not_eligible: "Not Eligible",
   dental: "Dental",
   booked: "Booked",
   // Legacy values — retained so existing records still display a readable label.
+  new: "Inquiry",
+  out_of_jeddah: "Out of Jeddah",
+  out_of_riyadh: "Out of Riyadh",
+  wrong_no: "Wrong No",
+  no_answer: "No Answer",
+  not_interested: "Not Interested",
   contacted: "Contacted",
   confirmed: "Confirmed",
   cancelled: "Cancelled",
@@ -108,18 +129,24 @@ const PAGE_SIZE_OPTIONS = [25, 50, 100, 200, 500];
 
 const STATUS_COLORS: Record<string, string> = {
   pending: "bg-amber-500/10 text-amber-700 ring-1 ring-amber-500/20",
-  new: "bg-blue-500/10 text-blue-700 ring-1 ring-blue-500/20",
-  out_of_jeddah: "bg-slate-500/10 text-slate-600 ring-1 ring-slate-500/20",
-  out_of_riyadh: "bg-slate-500/10 text-slate-600 ring-1 ring-slate-500/20",
-  wrong_no: "bg-red-500/10 text-red-700 ring-1 ring-red-500/20",
+  complaint: "bg-red-500/10 text-red-700 ring-1 ring-red-500/20",
+  out_of_area: "bg-slate-500/10 text-slate-600 ring-1 ring-slate-500/20",
+  unreachable: "bg-orange-500/10 text-orange-700 ring-1 ring-orange-500/20",
   duplicate: "bg-slate-500/10 text-slate-600 ring-1 ring-slate-500/20",
-  no_answer: "bg-amber-500/10 text-amber-700 ring-1 ring-amber-500/20",
-  not_interested: "bg-red-500/10 text-red-700 ring-1 ring-red-500/20",
+  unavailable_service: "bg-slate-500/10 text-slate-600 ring-1 ring-slate-500/20",
+  other_requests: "bg-blue-500/10 text-blue-700 ring-1 ring-blue-500/20",
+  overpriced: "bg-red-500/10 text-red-700 ring-1 ring-red-500/20",
   by_mistake: "bg-slate-500/10 text-slate-600 ring-1 ring-slate-500/20",
   not_eligible: "bg-slate-500/10 text-slate-600 ring-1 ring-slate-500/20",
   dental: "bg-teal-500/10 text-teal-700 ring-1 ring-teal-500/20",
   booked: "bg-emerald-500/10 text-emerald-700 ring-1 ring-emerald-500/20",
   // Legacy values
+  new: "bg-blue-500/10 text-blue-700 ring-1 ring-blue-500/20",
+  out_of_jeddah: "bg-slate-500/10 text-slate-600 ring-1 ring-slate-500/20",
+  out_of_riyadh: "bg-slate-500/10 text-slate-600 ring-1 ring-slate-500/20",
+  wrong_no: "bg-red-500/10 text-red-700 ring-1 ring-red-500/20",
+  no_answer: "bg-amber-500/10 text-amber-700 ring-1 ring-amber-500/20",
+  not_interested: "bg-red-500/10 text-red-700 ring-1 ring-red-500/20",
   contacted: "bg-amber-500/10 text-amber-700 ring-1 ring-amber-500/20",
   confirmed: "bg-emerald-500/10 text-emerald-700 ring-1 ring-emerald-500/20",
   cancelled: "bg-red-500/10 text-red-700 ring-1 ring-red-500/20",
@@ -630,6 +657,11 @@ export default function Dashboard() {
             {STATUS_OPTIONS.map((s) => (
               <option key={s.value} value={s.value}>{s.label}</option>
             ))}
+            <optgroup label="Old statuses">
+              {RETIRED_STATUS_OPTIONS.map((s) => (
+                <option key={s.value} value={s.value}>{s.label}</option>
+              ))}
+            </optgroup>
           </select>
           {(vertical === "dental" || vertical === "my360" || vertical === "all") && (
             <select value={filterService} onChange={(e) => setFilterService(e.target.value)} className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-[#004d99]/20 focus:border-[#004d99] text-slate-600">
