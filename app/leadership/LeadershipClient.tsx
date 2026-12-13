@@ -10,53 +10,125 @@ import SiteFooter from "@/app/components/SiteFooter";
 // Portraits in public/leadership/ are the client-supplied photos, cut out and
 // re-framed onto one studio backdrop (880x1100, 4:5) so every card matches.
 
+type Tier = "executive" | "medical" | "administrative";
+
 type Leader = {
   img: string;
   icon: string;
   name: { en: string; ar: string };
   title: { en: string; ar: string };
-  medical?: boolean;
+  tier: Tier;
+};
+
+/** Shown on hover under each card's title. */
+const TIER_LABEL: Record<Tier, { en: string; ar: string }> = {
+  executive: { en: "Executive Leadership", ar: "القيادة التنفيذية" },
+  medical: { en: "Medical Leadership", ar: "القيادة الطبية" },
+  administrative: { en: "Administrative Leadership", ar: "القيادة الإدارية" },
 };
 
 const MEDICAL_DIRECTOR = { en: "Medical Director", ar: "المدير الطبي" };
 
+const CEO: Leader = {
+  img: "/leadership/abdullah-alghamdi.webp",
+  icon: "verified",
+  name: { en: "Abdullah Alghamdi", ar: "عبدالله الغامدي" },
+  title: { en: "Chief Executive Officer", ar: "الرئيس التنفيذي" },
+  tier: "executive",
+};
+
+// The client's wording, one paragraph per line (Arabic without tashkeel).
+const CEO_MESSAGE = {
+  en: [
+    "At My Clinic, we see ourselves as more than just a healthcare provider; we are part of a nation’s ambition.",
+    "An ambition that drives us to raise the standards of care, create a better healthcare experience, and empower Saudi talent to be at the heart of the Kingdom’s healthcare future.",
+    "We take pride in our nation’s achievements, draw inspiration from its vision, and believe that our true role is to create a lasting impact that reflects the scale of this ambition.",
+  ],
+  ar: [
+    "في «عيادتي»، لا نرى أنفسنا مجرد مقدم للرعاية الصحية، بل جزءا من طموح وطن.",
+    "طموح يدفعنا لنرفع سقف ما نقدمه، ونصنع تجربة صحية أفضل، ونمكن أبناء وبنات الوطن ليكونوا في قلب مستقبل الرعاية الصحية في المملكة.",
+    "نفخر بما حققه وطننا، ونستلهم من رؤيته، ونؤمن أن دورنا الحقيقي هو أن نترك أثرا يوازي حجم هذا الطموح.",
+  ],
+};
+
 // One grid, in the order the client asked for: the CEO first, then the CMO,
-// then the rest. 3 per row on desktop, 1 per row on phones.
+// the rest of the C-suite, the medical directors, then the department
+// directors in the order of the client's sheet. 3 per row on desktop, 1 on phones.
 const LEADERS: Leader[] = [
-  {
-    img: "/leadership/abdullah-alghamdi.webp",
-    icon: "verified",
-    name: { en: "Abdullah Alghamdi", ar: "عبدالله الغامدي" },
-    title: { en: "Chief Executive Officer", ar: "الرئيس التنفيذي" },
-  },
+  CEO,
   {
     img: "/leadership/ahmed-alzahrani.webp",
     icon: "health_and_safety",
     name: { en: "Dr. Ahmed Alzahrani", ar: "د. أحمد الزهراني" },
     title: { en: "Chief Medical Officer", ar: "الرئيس التنفيذي الطبي" },
+    tier: "executive",
   },
   {
     img: "/leadership/hesham-abdulwahab.webp",
     icon: "apartment",
     name: { en: "Hesham Abdulwahab", ar: "هشام عبدالوهاب" },
     title: { en: "Chief Operating Officer", ar: "الرئيس التنفيذي للعمليات" },
+    tier: "executive",
   },
   {
-    img: "/leadership/omar-bashanfar.webp",
+    img: "/leadership/omar-bashanfar-v2.webp",
     icon: "payments",
     name: { en: "Omar Bashanfar", ar: "عمر باشنفر" },
     title: { en: "Chief Financial Officer", ar: "الرئيس التنفيذي للمالية" },
+    tier: "executive",
   },
   ...[
     { img: "/leadership/asim-alshanbari.webp", name: { en: "Dr. Asim Alshanbari", ar: "د. عاصم الشنبري" } },
     { img: "/leadership/majed-alnabulsi.webp", name: { en: "Dr. Majed Alnabulsi", ar: "د. ماجد النابلسي" } },
     { img: "/leadership/majed-almansouri.webp", name: { en: "Dr. Majed Almansouri", ar: "د. ماجد المنصوري" } },
     { img: "/leadership/mohammed-batais.webp", name: { en: "Prof. Mohammed Batais", ar: "البروفيسور محمد باتيس" } },
-  ].map((m) => ({ ...m, icon: "stethoscope", title: MEDICAL_DIRECTOR, medical: true })),
+  ].map((m): Leader => ({ ...m, icon: "stethoscope", title: MEDICAL_DIRECTOR, tier: "medical" })),
+  ...[
+    {
+      img: "/leadership/yahya-khoja.webp",
+      name: { en: "Yahya Khoja", ar: "يحيى خوجه" },
+      title: { en: "Supply Chain, Procurement and RCM Director", ar: "مدير إدارة سلاسل الإمداد والمشتريات ودورة الإيرادات" },
+    },
+    {
+      img: "/leadership/haitam-elsini.webp",
+      name: { en: "Haitam Elsini", ar: "هيثم الصيني" },
+      title: { en: "Patient Access & Operations Director", ar: "مدير إدارة خدمات المرضى والعمليات" },
+    },
+    {
+      img: "/leadership/mansour-alamri.webp",
+      name: { en: "Mansour Alamri", ar: "منصور العمري" },
+      title: { en: "Talent & Organization Development Director", ar: "مدير إدارة المواهب والتطوير التنظيمي" },
+    },
+    {
+      img: "/leadership/fawzy-bafagih.webp",
+      name: { en: "Fawzy Bafagih", ar: "فوزي بافقيه" },
+      title: { en: "Business Development Director", ar: "مدير إدارة تطوير الأعمال" },
+    },
+    {
+      img: "/leadership/jason-wang.webp",
+      name: { en: "Jason Wang", ar: "جيسون وانق" },
+      title: { en: "Strategy and Risk Director", ar: "مدير إدارة الاستراتيجية والمخاطر" },
+    },
+    {
+      img: "/leadership/shajan-miah.webp",
+      name: { en: "Shajan Miah", ar: "شجان ميا" },
+      title: { en: "Finance Director", ar: "مدير إدارة الشؤون المالية" },
+    },
+    {
+      img: "/leadership/hassan-ashfaq.webp",
+      name: { en: "Hassan Ashfaq", ar: "حسن اشفاق" },
+      title: { en: "Financial Reporting Director", ar: "مدير إدارة التقارير المالية" },
+    },
+    {
+      img: "/leadership/samuel-alejaga.webp",
+      name: { en: "Samuel Alejaga", ar: "سامويل الايجاقا" },
+      title: { en: "IT Director", ar: "مدير إدارة التقنية" },
+    },
+  ].map((m): Leader => ({ ...m, icon: "work", tier: "administrative" })),
 ];
 
 /** The CEO card plays its hover effect once by itself; the rest are hover-only. */
-const AUTOPLAY_IMG = "/leadership/abdullah-alghamdi.webp";
+const AUTOPLAY_IMG = CEO.img;
 
 /* Safe scroll reveal — framer-motion whileInView, same as about-us (GSAP
    ScrollTrigger reveals leave elements stuck at opacity:0 on these pages). */
@@ -152,7 +224,6 @@ function LeaderCard({ leader, isRtl, tier, autoPlay }: { leader: Leader; isRtl: 
         src={leader.img}
         alt={`${name} — ${title}`}
         fill
-        preload={autoPlay}
         sizes="(min-width: 1280px) 360px, (min-width: 768px) 45vw, 92vw"
         className="object-cover object-top motion-safe:transition-transform motion-safe:duration-[900ms] motion-safe:ease-out group-hover:scale-[1.06] group-data-[lit]:scale-[1.06]"
       />
@@ -185,11 +256,73 @@ function LeaderCard({ leader, isRtl, tier, autoPlay }: { leader: Leader; isRtl: 
   );
 }
 
+/** The CEO's message: portrait beside the quote (stacked on phones), signed with his name and title. */
+function CeoMessage({ isRtl }: { isRtl: boolean }) {
+  const lang = isRtl ? "ar" : "en";
+  const [lead, ...rest] = CEO_MESSAGE[lang];
+  return (
+    <figure className="relative isolate overflow-hidden rounded-[2rem] bg-white shadow-[0_24px_60px_-34px_rgba(0,27,61,0.55)] ring-1 ring-primary/10 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]">
+      <div className="relative aspect-[4/3] bg-primary-fixed md:aspect-auto md:min-h-[480px]">
+        <Image
+          src={CEO.img}
+          alt={`${CEO.name[lang]} — ${CEO.title[lang]}`}
+          fill
+          preload
+          sizes="(min-width: 1024px) 380px, (min-width: 768px) 38vw, 92vw"
+          className="object-cover object-[50%_18%]"
+        />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#001b3d]/25 via-transparent to-transparent" />
+      </div>
+
+      <div className="relative p-7 sm:p-9 md:p-12 lg:p-14">
+        {/* Soft brand glow behind the quote */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-24 end-[-6rem] -z-10 h-72 w-72 rounded-full bg-secondary-fixed/50 blur-3xl"
+        />
+        <span className={`inline-flex items-center gap-2 font-extrabold text-secondary ${isRtl ? "text-[14px]" : "text-[11px] uppercase tracking-[0.18em]"}`}>
+          <span aria-hidden className="h-px w-8 bg-secondary/60" />
+          {isRtl ? "كلمة الرئيس التنفيذي" : "A message from our CEO"}
+        </span>
+
+        <svg
+          aria-hidden
+          viewBox="0 0 48 36"
+          className={`mt-6 h-9 w-12 text-secondary-fixed-dim ${isRtl ? "-scale-x-100" : ""}`}
+          fill="currentColor"
+        >
+          <path d="M0 36V22.2C0 9.7 6.1 2.3 18.3 0l2.2 4.6C13.9 6.3 10.5 10.3 10 16.5h8.6V36H0Zm27.4 0V22.2C27.4 9.7 33.5 2.3 45.7 0L48 4.6c-6.6 1.7-10 5.7-10.5 11.9h8.6V36H27.4Z" />
+        </svg>
+
+        <blockquote className="mt-5">
+          <p className={`font-headline font-bold text-primary text-xl md:text-2xl ${isRtl ? "leading-[1.7]" : "leading-snug tracking-tight"} [text-wrap:pretty]`}>
+            {lead}
+          </p>
+          {rest.map((p) => (
+            <p
+              key={p}
+              className={`mt-4 text-on-surface-variant text-base md:text-lg ${isRtl ? "leading-[1.9]" : "leading-relaxed"} [text-wrap:pretty]`}
+            >
+              {p}
+            </p>
+          ))}
+        </blockquote>
+
+        <figcaption className="mt-8 flex items-center gap-4 border-t border-outline-variant/50 pt-6">
+          <span aria-hidden className="h-11 w-1 rounded-full bg-gradient-to-b from-secondary-fixed-dim to-primary" />
+          <span>
+            <span className="block font-headline font-bold text-primary text-lg leading-tight">{CEO.name[lang]}</span>
+            <span className="mt-1 block text-sm font-semibold text-on-surface-variant">{CEO.title[lang]}</span>
+          </span>
+        </figcaption>
+      </div>
+    </figure>
+  );
+}
+
 export default function LeadershipClient() {
   const { lang } = useLang();
   const isRtl = lang === "ar";
-  const execTier = isRtl ? "القيادة التنفيذية" : "Executive Leadership";
-  const medTier = isRtl ? "القيادة الطبية" : "Medical Leadership";
 
   return (
     <div dir={isRtl ? "rtl" : "ltr"} className="min-h-screen bg-surface flex flex-col">
@@ -228,8 +361,18 @@ export default function LeadershipClient() {
           </div>
         </section>
 
+        {/* ── CEO message, first thing under the hero ── */}
+        <section className="relative max-w-5xl mx-auto px-4 md:px-8 -mt-14 md:-mt-20">
+          <Reveal>
+            <CeoMessage isRtl={isRtl} />
+          </Reveal>
+        </section>
+
         {/* ── Leaders: 3 per row (last row centred), 2 on tablets, 1 on phones ── */}
-        <section className="relative max-w-6xl mx-auto px-4 md:px-8 -mt-14 md:-mt-20 pb-20 md:pb-28">
+        <section className="relative max-w-6xl mx-auto px-4 md:px-8 pt-16 md:pt-24 pb-20 md:pb-28">
+          <h2 className={`mb-8 md:mb-12 text-center font-headline font-extrabold text-primary text-2xl md:text-4xl ${isRtl ? "leading-[1.3]" : "tracking-tight"}`}>
+            {isRtl ? "تعرف على فريق القيادة" : "Meet our leadership team"}
+          </h2>
           <div className="flex flex-wrap justify-center gap-6">
             {LEADERS.map((l, i) => (
               <Reveal
@@ -237,7 +380,7 @@ export default function LeadershipClient() {
                 delay={(i % 3) * 0.08}
                 className="w-full max-w-sm sm:max-w-none sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]"
               >
-                <LeaderCard leader={l} isRtl={isRtl} tier={l.medical ? medTier : execTier} autoPlay={l.img === AUTOPLAY_IMG} />
+                <LeaderCard leader={l} isRtl={isRtl} tier={TIER_LABEL[l.tier][isRtl ? "ar" : "en"]} autoPlay={l.img === AUTOPLAY_IMG} />
               </Reveal>
             ))}
           </div>
