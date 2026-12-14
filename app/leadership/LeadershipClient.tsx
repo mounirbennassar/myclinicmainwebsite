@@ -1,6 +1,6 @@
 "use client";
 
-import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from "react";
+import { type MouseEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { useLang } from "@/app/i18n/context";
@@ -18,6 +18,9 @@ type Leader = {
   name: { en: string; ar: string };
   title: { en: string; ar: string };
   tier: Tier;
+  /** Short profile, revealed under the tier line in the glass caption on hover
+   *  (on a tap on phones). Cards without one are unchanged. Bios arrive one by one. */
+  bio?: { en: string; ar: string };
 };
 
 /** Shown on hover under each card's title. */
@@ -69,6 +72,10 @@ const LEADERS: Leader[] = [
     name: { en: "Hesham Abdulwahab", ar: "هشام عبدالوهاب" },
     title: { en: "Chief Operating Officer", ar: "الرئيس التنفيذي للعمليات" },
     tier: "executive",
+    bio: {
+      en: "Hesham Abdulwahab is the Chief Operating Officer of My Clinic, overseeing HR, operations, and business development. He brings 25 years of international leadership and management experience.",
+      ar: "يشغل هشام عبدالوهاب منصب الرئيس التنفيذي للعمليات في عيادتي، ويشرف على الموارد البشرية والعمليات وتطوير الأعمال. يتمتع بخبرة دولية تمتد إلى ٢٥ عاما في القيادة والادارة.",
+    },
   },
   {
     img: "/leadership/omar-bashanfar-v2.webp",
@@ -85,8 +92,8 @@ const LEADERS: Leader[] = [
   ].map((m): Leader => ({ ...m, icon: "stethoscope", title: MEDICAL_DIRECTOR, tier: "medical" })),
   ...[
     {
-      img: "/leadership/yahya-khoja.webp",
-      name: { en: "Yahya Khoja", ar: "يحيى خوجه" },
+      img: "/leadership/yahya-khorjah.webp",
+      name: { en: "Yahya Khorjah", ar: "يحيى خوجه" },
       title: { en: "Supply Chain, Procurement and RCM Director", ar: "مدير إدارة سلاسل الإمداد والمشتريات ودورة الإيرادات" },
     },
     {
@@ -209,16 +216,30 @@ function HoverLight() {
   );
 }
 
+/* A bio opens with the tier line: on hover, during the CEO card's intro glow,
+   on a tap (data-open, for phones, which cannot hover) and when the card has
+   keyboard focus. Full class names are spelled out so Tailwind picks them up. */
+const CAPTION_OPEN =
+  "group-data-[open]:border-white/30 group-has-[:focus-visible]:border-white/30 group-data-[open]:bg-white/12 group-has-[:focus-visible]:bg-white/12 group-data-[open]:backdrop-blur-xl group-has-[:focus-visible]:backdrop-blur-xl";
+const REVEAL_OPEN =
+  "group-data-[open]:grid-rows-[1fr] group-has-[:focus-visible]:grid-rows-[1fr] group-data-[open]:opacity-100 group-has-[:focus-visible]:opacity-100";
+
 function LeaderCard({ leader, isRtl, tier, autoPlay }: { leader: Leader; isRtl: boolean; tier: string; autoPlay: boolean }) {
   const [glowRef, lit] = useIntroGlow<HTMLElement>(900, autoPlay);
+  const [open, setOpen] = useState(false);
+  const bioId = useId();
   const name = isRtl ? leader.name.ar : leader.name.en;
   const title = isRtl ? leader.title.ar : leader.title.en;
   return (
     <article
       ref={glowRef}
       data-lit={lit}
+      data-open={open ? "" : undefined}
       onMouseMove={trackPointer}
-      className="group relative isolate aspect-[4/5] overflow-hidden rounded-[2rem] bg-primary-fixed shadow-[0_24px_60px_-34px_rgba(0,27,61,0.55)] ring-1 ring-primary/10 motion-safe:transition-all motion-safe:duration-500 hover:-translate-y-2 data-[lit]:-translate-y-2 hover:shadow-[0_40px_80px_-30px_rgba(0,77,153,0.55)] data-[lit]:shadow-[0_40px_80px_-30px_rgba(0,77,153,0.55)] hover:ring-secondary-fixed-dim/70 data-[lit]:ring-secondary-fixed-dim/70"
+      // A tap elsewhere fires mouseleave on touch screens, so this also closes
+      // an open bio when the visitor moves on to another card.
+      onMouseLeave={leader.bio ? () => setOpen(false) : undefined}
+      className="group relative isolate aspect-[4/5] overflow-hidden rounded-[2rem] bg-primary-fixed shadow-[0_24px_60px_-34px_rgba(0,27,61,0.55)] ring-1 ring-primary/10 motion-safe:transition-all motion-safe:duration-500 hover:-translate-y-2 data-[lit]:-translate-y-2 data-[open]:-translate-y-2 hover:shadow-[0_40px_80px_-30px_rgba(0,77,153,0.55)] data-[lit]:shadow-[0_40px_80px_-30px_rgba(0,77,153,0.55)] data-[open]:shadow-[0_40px_80px_-30px_rgba(0,77,153,0.55)] hover:ring-secondary-fixed-dim/70 data-[lit]:ring-secondary-fixed-dim/70 data-[open]:ring-secondary-fixed-dim/70 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-secondary-fixed-dim"
     >
       <Image
         src={leader.img}
@@ -233,25 +254,52 @@ function LeaderCard({ leader, isRtl, tier, autoPlay }: { leader: Leader; isRtl: 
         className="absolute inset-0 z-10 bg-gradient-to-t from-[#001b3d]/85 via-[#001b3d]/10 to-transparent transition-opacity duration-500 group-hover:opacity-90 group-data-[lit]:opacity-90"
       />
       <HoverLight />
+      {/* A bio makes the caption taller, up over the white thobe, so the photo
+          behind it darkens while the bio is open to keep the text readable. */}
+      {leader.bio && (
+        <div
+          aria-hidden
+          className="absolute inset-x-0 bottom-0 z-20 h-3/4 bg-gradient-to-t from-[#001b3d]/90 via-[#001b3d]/60 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-data-[open]:opacity-100 group-has-[:focus-visible]:opacity-100"
+        />
+      )}
 
       {/* Glass caption: name + title always visible; the panel frosts over and
-          reveals the tier line on hover (touch devices still get the essentials). */}
+          reveals the tier line, and the bio under it when there is one, on hover
+          (or on a tap on phones; touch devices still get the essentials). */}
       <div className="absolute inset-x-3 bottom-3 z-30">
-        <div className="rounded-[1.4rem] border border-transparent p-4 transition-all duration-500 group-hover:border-white/30 group-data-[lit]:border-white/30 group-hover:bg-white/12 group-data-[lit]:bg-white/12 group-hover:backdrop-blur-xl group-data-[lit]:backdrop-blur-xl group-hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_30px_-10px_rgba(0,0,0,0.4)] group-data-[lit]:shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_30px_-10px_rgba(0,0,0,0.4)]">
+        <div className={`rounded-[1.4rem] border border-transparent p-4 transition-all duration-500 group-hover:border-white/30 group-data-[lit]:border-white/30 group-hover:bg-white/12 group-data-[lit]:bg-white/12 group-hover:backdrop-blur-xl group-data-[lit]:backdrop-blur-xl group-hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_30px_-10px_rgba(0,0,0,0.4)] group-data-[lit]:shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_30px_-10px_rgba(0,0,0,0.4)] ${CAPTION_OPEN}`}>
           <h3 className={`font-headline font-bold text-white text-lg md:text-xl leading-tight ${isRtl ? "" : "tracking-tight"}`}>
             {name}
           </h3>
           <p className="mt-1 text-[13px] font-semibold leading-snug text-secondary-fixed">{title}</p>
-          <div className="grid grid-rows-[0fr] opacity-0 transition-all duration-500 group-hover:grid-rows-[1fr] group-data-[lit]:grid-rows-[1fr] group-hover:opacity-100 group-data-[lit]:opacity-100">
+          <div className={`grid grid-rows-[0fr] opacity-0 transition-all duration-500 group-hover:grid-rows-[1fr] group-data-[lit]:grid-rows-[1fr] group-hover:opacity-100 group-data-[lit]:opacity-100 ${REVEAL_OPEN}`}>
             <div className="overflow-hidden">
               <div className="mt-3 flex items-center gap-2 border-t border-white/20 pt-3 text-[12px] font-medium text-white/80">
                 <span className="material-symbols-outlined text-[18px] text-secondary-fixed-dim">{leader.icon}</span>
                 {tier}
               </div>
+              {leader.bio && (
+                <p id={bioId} className={`mt-2 text-[12.5px] text-white/90 [text-wrap:pretty] ${isRtl ? "leading-[1.85]" : "leading-relaxed"}`}>
+                  {leader.bio[isRtl ? "ar" : "en"]}
+                </p>
+              )}
             </div>
           </div>
         </div>
       </div>
+
+      {/* Phones cannot hover, so a card with a bio is also a tap target (and a
+          keyboard stop). It is transparent: the card looks exactly the same. */}
+      {leader.bio && (
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={bioId}
+          aria-label={isRtl ? `نبذة عن ${name}` : `About ${name}`}
+          onClick={() => setOpen((o) => !o)}
+          className="absolute inset-0 z-40 cursor-default rounded-[2rem] focus-visible:outline-none"
+        />
+      )}
     </article>
   );
 }
