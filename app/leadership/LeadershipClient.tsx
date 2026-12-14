@@ -256,25 +256,14 @@ function LeaderCard({ leader, isRtl, tier, autoPlay }: { leader: Leader; isRtl: 
   );
 }
 
-/** The CEO's message: portrait beside the quote (stacked on phones), signed with his name and title. */
+/** The CEO's message, text only and signed with his name and title. His photo
+ *  stays in the team grid below, so he is not shown on his own up here. */
 function CeoMessage({ isRtl }: { isRtl: boolean }) {
   const lang = isRtl ? "ar" : "en";
   const [lead, ...rest] = CEO_MESSAGE[lang];
   return (
-    <figure className="relative isolate overflow-hidden rounded-[2rem] bg-white shadow-[0_24px_60px_-34px_rgba(0,27,61,0.55)] ring-1 ring-primary/10 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]">
-      <div className="relative aspect-[4/3] bg-primary-fixed md:aspect-auto md:min-h-[480px]">
-        <Image
-          src={CEO.img}
-          alt={`${CEO.name[lang]} — ${CEO.title[lang]}`}
-          fill
-          preload
-          sizes="(min-width: 1024px) 380px, (min-width: 768px) 38vw, 92vw"
-          className="object-cover object-[50%_18%]"
-        />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#001b3d]/25 via-transparent to-transparent" />
-      </div>
-
-      <div className="relative p-7 sm:p-9 md:p-12 lg:p-14">
+    <figure className="relative isolate overflow-hidden rounded-[2rem] bg-white shadow-[0_24px_60px_-34px_rgba(0,27,61,0.55)] ring-1 ring-primary/10">
+      <div className="relative p-7 sm:p-10 md:px-16 md:py-14">
         {/* Soft brand glow behind the quote */}
         <div
           aria-hidden
@@ -362,7 +351,7 @@ export default function LeadershipClient() {
         </section>
 
         {/* ── CEO message, first thing under the hero ── */}
-        <section className="relative max-w-5xl mx-auto px-4 md:px-8 -mt-14 md:-mt-20">
+        <section className="relative max-w-4xl mx-auto px-4 md:px-8 -mt-14 md:-mt-20">
           <Reveal>
             <CeoMessage isRtl={isRtl} />
           </Reveal>
