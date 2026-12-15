@@ -92,8 +92,8 @@ const LEADERS: Leader[] = [
   ].map((m): Leader => ({ ...m, icon: "stethoscope", title: MEDICAL_DIRECTOR, tier: "medical" })),
   ...[
     {
-      img: "/leadership/yahya-khorjah.webp",
-      name: { en: "Yahya Khorjah", ar: "يحيى خوجه" },
+      img: "/leadership/yahya-khojah.webp",
+      name: { en: "Yahya Khojah", ar: "يحيى خوجه" },
       title: { en: "Supply Chain, Procurement and RCM Director", ar: "مدير إدارة سلاسل الإمداد والمشتريات ودورة الإيرادات" },
     },
     {
