@@ -69,7 +69,7 @@ const JOURNEY: { phase: "virtual" | "home"; icon: string; en: [string, string]; 
   { phase: "virtual", icon: "video_call", en: ["Talk to a doctor", "A teleconsultation, from the comfort of your home."], ar: ["قابل طبيبك عبر الفيديو", "تحدّث مع الطبيب بخصوصية وأنت في منزلك."] },
   { phase: "virtual", icon: "clinical_notes", en: ["Get your care plan", "Tests, meds, nursing or a doctor visit — added to your plan."], ar: ["تعرّف على الخطوة التالية", "بعد تقييم حالتك، يحدّد الطبيب ما تحتاجه من فحوصات أو أدوية أو رعاية منزلية."] },
   { phase: "home", icon: "pin_drop", en: ["Share where & when", "Your National Address and a time that suits you."], ar: ["أرسل لنا العنوان والموعد", "زوّدنا بعنوانك الوطني واختر الوقت الأنسب للزيارة."] },
-  { phase: "home", icon: "mark_chat_read", en: ["We confirm", "We assign your dedicated team and send an SMS to confirm."], ar: ["نؤكّد لك الزيارة", "ننسّق مع الفريق المختص، ثم تصلك رسالة بتأكيد الموعد."] },
+  { phase: "home", icon: "mark_chat_read", en: ["We confirm", "We assign your dedicated team and send a WhatsApp message to confirm."], ar: ["نؤكّد لك الزيارة", "ننسّق مع الفريق المختص، ثم تصلك رسالة عبر واتساب بتأكيد الموعد."] },
   { phase: "home", icon: "home_health", en: ["Care comes to you", "Nurses, specialists and medication, straight to your door."], ar: ["يصلك فريق الرعاية", "يأتيك الطبيب أو الممرّض أو الأخصائي، وتُوصّل أدويتك عند الحاجة."] },
   { phase: "home", icon: "smartphone", en: ["Results in your app", "Notes and next steps, at your fingertips."], ar: ["تابع رعايتك عبر التطبيق", "تجد النتائج والتوصيات وخطوات المتابعة في تطبيق عيادتي."] },
 ];
@@ -323,8 +323,8 @@ export default function HealthHomecarePage() {
 
                 <p className="mt-5 text-white/75 text-base md:text-lg max-w-xl leading-relaxed [text-wrap:pretty]">
                   {isRtl
-                    ? "استشر طبيبك عبر مكالمة فيديو آمنة، وإذا احتجت إلى فحوصات أو علاج أو زيارة منزلية، يتولى فريقنا تنسيقها لك. وتجد تفاصيل الرعاية والمتابعة كلها في تطبيق عيادتي."
-                    : "Start with a teleconsultation with our leading specialists over a secure video call, then let the rest come to you. One team, one app, one journey — from the first call to the final follow-up."}
+                    ? "استشر طبيبك عبر مكالمة فيديو آمنة، وإذا احتجت إلى فحوصات أو علاج أو زيارة منزلية، يتولى فريقنا تنسيقها لك."
+                    : "Start with a teleconsultation with our leading specialists over a secure video call, then let the rest come to you. One team, one journey — from the first call to the final follow-up."}
                 </p>
 
                 <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2.5">
@@ -608,8 +608,8 @@ export default function HealthHomecarePage() {
               </h2>
               <p className="mt-6 text-on-surface-variant text-base md:text-lg leading-[1.9] [text-wrap:pretty]">
                 {isRtl
-                  ? "بعد استشارتك، نرسل إليك عبر رسالة نصية نموذجاً قصيراً تحدّد فيه عنوانك الوطني والموعد المناسب لك. "
-                  : "You're always in control of where your care happens and when it fits your day. After your consultation, we'll send you a short form by SMS — "}
+                  ? "بعد استشارتك، نرسل إليك عبر واتساب نموذجاً قصيراً تحدّد فيه عنوانك الوطني والموعد المناسب لك. "
+                  : "You're always in control of where your care happens and when it fits your day. After your consultation, we'll send you a short form by WhatsApp — "}
                 <span className="font-extrabold text-on-surface">{isRtl ? "لا تستغرق تعبئته أكثر من دقيقة" : "it takes only a minute"}</span>
                 {isRtl ? "، وبعد إرساله نرتّب الزيارة ونؤكّد موعدها." : ", and it's what lets us plan every visit around you."}
               </p>
@@ -655,8 +655,8 @@ export default function HealthHomecarePage() {
                   </span>
                   <p className="text-[14px] text-on-surface-variant leading-relaxed [text-wrap:pretty]">
                     {isRtl
-                      ? "بعد إرسال المعلومات، تصلك رسالة نصية بتأكيد موعد الزيارة."
-                      : "Once we have these, we'll send you an SMS to confirm — and your visit is set."}
+                      ? "بعد إرسال المعلومات، تصلك رسالة عبر واتساب بتأكيد موعد الزيارة."
+                      : "Once we have these, we'll send you a WhatsApp message to confirm — and your visit is set."}
                   </p>
                 </div>
               </div>
